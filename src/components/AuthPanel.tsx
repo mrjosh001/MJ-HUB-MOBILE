@@ -33,7 +33,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
     event.preventDefault()
     setError(''); setMessage('')
     if (!isSupabaseConfigured) {
-      setError('MJ HUB Mobile authentication is not configured yet. Its dedicated Supabase project must be connected first.')
+      setError('Account access is temporarily unavailable. Please try again later.')
       return
     }
     if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !captcha) {
@@ -53,7 +53,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
           .from('mobile_profiles').select('user_id').eq('user_id', data.user.id).maybeSingle()
         if (profileError || !profile) {
           await supabase.auth.signOut()
-          throw new Error('No MJ HUB Mobile account was found for this login. Create a new Mobile account first.')
+          throw new Error('We couldn't find a Mobile account with those details. Check your email or create an account.')
         }
         onSignedIn()
       } else if (mode === 'register') {
@@ -93,15 +93,15 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
   }
 
   const title = mode === 'login' ? 'Welcome back' : mode === 'register' ? 'Create your account' : mode === 'forgot' ? 'Reset your password' : 'Choose a new password'
-  const subtitle = mode === 'login' ? 'Sign in to your separate MJ HUB Mobile account.' : mode === 'register' ? 'Create a new account just for MJ HUB Mobile.' : mode === 'forgot' ? 'We will send a secure reset link to your email.' : 'Set a new password for your Mobile account.'
+  const subtitle = mode === 'login' ? 'Sign in to your Mobile account.' : mode === 'register' ? 'Set up your Mobile account.' : mode === 'forgot' ? 'We will send a secure reset link to your email.' : 'Set a new password for your Mobile account.'
 
   return <main className="auth-page">
     <div className="auth-top"><button className="back-icon" onClick={onBack}><ArrowLeft size={18}/> Back</button><span className="secure-label"><ShieldCheck size={15}/> Secure account access</span></div>
     <section className="auth-card">
       <div className="auth-symbol"><LockKeyhole size={23}/></div>
-      <div className="eyebrow">MJ HUB MOBILE ACCOUNT</div>
+      <div className="eyebrow">MOBILE ACCOUNT</div>
       <h1>{title}</h1><p className="auth-subtitle">{subtitle}</p>
-      {!isSupabaseConfigured && <div className="auth-alert error">Dedicated Mobile authentication is awaiting its own Supabase project. No MJ HUB credentials are used here.</div>}
+      {!isSupabaseConfigured && <div className="auth-alert error">Account access is being prepared. Please try again later.</div>}
       <form onSubmit={run}>
         {mode === 'register' && <>
           <label>Full name</label><div className="auth-input"><UserRound size={17}/><input value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name" placeholder="Your full name" required/></div>
@@ -124,7 +124,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
       {mode==='login'&&<div className="auth-links"><button onClick={()=>{setMode('forgot');setError('');setMessage('');resetCaptcha()}}>Forgot password?</button><button onClick={()=>{setMode('register');setError('');setMessage('');resetCaptcha()}}>Create account</button></div>}
       {mode==='register'&&<div className="auth-links centered"><button onClick={()=>{setMode('login');setError('');setMessage('');resetCaptcha()}}>Already have a Mobile account? Sign in</button></div>}
       {(mode==='forgot'||mode==='reset')&&<div className="auth-links centered"><button onClick={()=>{setMode('login');setError('');setMessage('');resetCaptcha()}}>Back to sign in</button></div>}
-      <p className="auth-footnote">Independent Mobile login, wallet and eSIM history. Your MJ HUB account is not carried over.</p>
+      <p className="auth-footnote">Your account details are protected. Sign in securely to manage your mobile service.</p>
     </section>
   </main>
 }
