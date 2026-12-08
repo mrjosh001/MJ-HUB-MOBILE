@@ -96,7 +96,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
   const subtitle = mode === 'login' ? 'Sign in to your Mobile account.' : mode === 'register' ? 'Set up your Mobile account.' : mode === 'forgot' ? 'We will send a secure reset link to your email.' : 'Set a new password for your Mobile account.'
 
   return <main className="auth-page">
-    <div className="auth-top"><button className="back-icon" onClick={onBack}><ArrowLeft size={18}/> Back</button><span className="secure-label"><ShieldCheck size={15}/> Secure account access</span></div>
+    <div className="auth-top"><div className="auth-brand">mobile<span>.</span></div><button className="back-icon" onClick={onBack}><ArrowLeft size={18}/> Back</button><span className="secure-label"><ShieldCheck size={15}/> Secure account access</span></div>
     <section className="auth-card">
       <div className="auth-symbol"><LockKeyhole size={23}/></div>
       <div className="eyebrow">MOBILE ACCOUNT</div>
