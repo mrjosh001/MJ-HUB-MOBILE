@@ -129,7 +129,7 @@ function App() {
           <div className="steps-grid"><div className="step"><span>01</span><h3>Check compatibility</h3><p>Make sure your phone supports eSIM and is carrier-unlocked.</p></div><div className="step"><span>02</span><h3>Choose your plan</h3><p>Compare destination, data allowance, validity and plan features.</p></div><div className="step"><span>03</span><h3>Activate and connect</h3><p>Follow the activation instructions supplied with your confirmed order.</p></div></div>
         </section>
 
-        <section className="support-banner" id="support"><div className="support-orb"><Globe2 size={30} /></div><div><div className="eyebrow">NEED A HAND?</div><h2>Let's get you connected.</h2><p>Our support team will help you understand plan details and activation requirements.</p></div><a href="mailto:support@mjhub.store" className="support-button">Contact support <ArrowRight size={17} /></a></section>
+        <section className="support-banner" id="support"><div className="support-orb"><Globe2 size={30} /></div><div><div className="eyebrow">NEED A HAND?</div><h2>Let's get you connected.</h2><p>Our support team will help you understand plan details and activation requirements.</p></div><span className="support-button support-disabled">Support channel will be added before launch</span></section>
       </main>
       <footer className="site-footer"><a className="brand footer-brand" href="#"><span className="brand-mark"><Signal size={18} /></span><span>MJ HUB <b>Mobile</b></span></a><span>© {new Date().getFullYear()} MJ HUB Mobile. All rights reserved.</span><span className="footer-note">Independent eSIM marketplace concept</span></footer>
 
