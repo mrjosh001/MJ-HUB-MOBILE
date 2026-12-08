@@ -37,7 +37,7 @@ export default function App(){
  const navigate=(next:View)=>{window.location.hash=next==='home'?'':'/'+next;setView(next);window.scrollTo({top:0,behavior:'smooth'})}
  const visible=useMemo(()=>offers.filter(p=>(category==='All networks'||(category==='USA'&&p.region==='USA')||(category==='UK'&&p.region==='UK'))&&(region==='All countries'||p.region===region)&&(p.country+' '+p.region+' '+p.network).toLowerCase().includes(search.toLowerCase())),[category,region,search])
  const scrollPlans=()=>document.getElementById('networks')?.scrollIntoView({behavior:'smooth'})
- if(!sessionReady)return <div className="app-loading"><span className="loader"/> Opening MJ HUB Mobile…</div>
+ if(!sessionReady)return <div className="app-loading"><span className="loader"/> Loading your mobile account…</div>
  if(view==='dashboard'&&hasSession)return <CustomerDashboard onBrowse={()=>navigate('home')} onBack={()=>navigate('home')}/>
  if(view==='login'||view==='register'||view==='forgot'||view==='reset')return <AuthPanel key={view} initialMode={view} onBack={()=>navigate('home')} onSignedIn={()=>navigate('dashboard')}/>
  return <div className="app-shell">
