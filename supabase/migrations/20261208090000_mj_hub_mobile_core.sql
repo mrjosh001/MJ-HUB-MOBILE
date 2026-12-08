@@ -115,7 +115,7 @@ create or replace function public.handle_mobile_auth_user_created()
 returns trigger
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 begin
   insert into public.mobile_profiles(user_id, full_name, phone_number)
