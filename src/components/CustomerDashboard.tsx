@@ -3,7 +3,7 @@ import { Activity, ArrowRight, CreditCard, Globe2, LogOut, RefreshCw, ShieldChec
 import { supabase } from '../lib/supabase'
 
 type Profile = { user_id:string; full_name:string|null; phone_number:string|null }
-type Order = { id:string; order_ref:string; status:string; amount_ngn:number|string; fulfilment_method:'api'|'manual'; created_at:string; activation_code?:string|null; qr_code_url?:string|null; iccid?:string|null; mobile_esim_plans?:{destination:string;data_allowance:string;validity_days:number;plan_type:string}|null }
+type Order = { id:string; order_ref:string; status:string; amount_ngn:number|string; fulfilment_method:'api'|'manual'; created_at:string; activation_code?:string|null; qr_code_url?:string|null; iccid?:string|null; mobile_esim_plans?:{destination:string;data_allowance:string;validity_days:number;plan_type:string}|{destination:string;data_allowance:string;validity_days:number;plan_type:string}[]|null }
 type Tx = { id:string; transaction_ref:string; transaction_type:string; amount_ngn:number|string; status:string; created_at:string; description?:string|null }
 type Plan = { id:string; destination:string; region:string|null; data_allowance:string; validity_days:number; price_ngn:number|string; plan_type:string; fulfilment_method:'api'|'manual' }
 type Props = { onBrowse:()=>void; onBack:()=>void }
