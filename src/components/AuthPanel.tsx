@@ -53,7 +53,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
           .from('mobile_profiles').select('user_id').eq('user_id', data.user.id).maybeSingle()
         if (profileError || !profile) {
           await supabase.auth.signOut()
-          throw new Error('We couldn't find a Mobile account with those details. Check your email or create an account.')
+          throw new Error("We couldn’t find a Mobile account with those details. Check your email or create an account.")
         }
         onSignedIn()
       } else if (mode === 'register') {
