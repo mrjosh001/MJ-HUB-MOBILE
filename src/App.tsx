@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, Check, ChevronDown, Globe2, Menu, Search, ShieldCheck, Signal, Smartphone, X, Zap } from 'lucide-react'
+import { ArrowRight, ChevronDown, Globe2, Menu, Search, ShieldCheck, Signal, Smartphone, X, Zap } from 'lucide-react'
 import AuthPanel from './components/AuthPanel'
 import CustomerDashboard from './components/CustomerDashboard'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
