@@ -1,54 +1,52 @@
 # MJ HUB Mobile
 
-A separate, mobile-first eSIM marketplace frontend for MJ HUB.
+A separate, mobile-first eSIM marketplace frontend that reuses the existing MJ HUB Supabase Auth identity and customer wallet.
 
-## Current status
+## Built
 
-This repository contains the first UI foundation only. The catalogue is illustrative demo content and must not be presented as live inventory or live pricing.
+- Responsive public landing page and illustrative eSIM catalogue
+- Existing MJ HUB Supabase project authentication
+- Email + password sign-in
+- Username + password sign-in through the existing username-auth Edge Function
+- Registration with username availability validation and existing profile metadata fields
+- Cloudflare Turnstile CAPTCHA on sign-in, registration and password reset
+- Google OAuth
+- Forgot-password and password-recovery flows
+- Persistent browser session
+- Customer dashboard using the existing profiles, transactions, orders_customer and esim_orders_customer resources
+- Existing NGN and USD wallet balances
+- Customer eSIM orders, order history, recent transactions and profile summary
+- Wallet top-up links to the existing MJ HUB deposit page
 
-### Included
-- Responsive React + TypeScript + Vite frontend
-- Destination search, region filters and plan-type filters
-- Plan detail modal
-- Clear distinction between automatic travel-data fulfilment and admin-assisted voice/SMS fulfilment
-- Preview-only checkout state that cannot take payment or create orders
+## Existing MJ HUB wiring verified
 
-### Not connected yet
-- Customer authentication
-- Wallet or payment gateway
-- Live eSIM supplier catalogue and provisioning
-- Manual admin fulfilment integration
-- Order history, refunds, notifications or support ticketing
+The existing production website is in the separate repository mrjosh001/Mr-Josh-Website.
 
-## Run locally
+Its auth page uses:
+- Supabase project URL: https://atczodlljmlayvldxfmv.supabase.co
+- Supabase publishable key (public client key)
+- Cloudflare Turnstile site key: 0x4AAAAAAF0CXjc8jL8djc4l
+- Supabase email/password authentication with CAPTCHA token
+- Google OAuth
+- The username-auth Edge Function for username login and username availability
+- Profile metadata fields: full_name, username and phone_number
+- Email verification and password recovery redirects
 
-```bash
-npm install
-npm run dev
-```
+The existing wallet is held in profiles.balance (NGN) and profiles.balance_usd (USD). Customer history is exposed through owner-filtered orders_customer and esim_orders_customer views. The dashboard reads the authenticated customer's own profile and transactions.
 
-## Production build
+## Deployment setup required
 
-```bash
-npm run build
-npm run preview
-```
+1. Add the final MJ HUB Mobile domain to Supabase Authentication → URL Configuration → Redirect URLs. Registration and recovery redirect back to the Mobile origin.
+2. Confirm the existing Cloudflare Turnstile site key accepts the new domain, or create a dedicated site key and replace the key in src/components/Turnstile.tsx.
+3. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in the deployment environment.
+4. Never add the Supabase service-role key, payment secrets or supplier credentials to frontend code.
+5. This is a separate browser origin. Customers use the same credentials and wallet, but they must sign in on the Mobile domain. Browser sessions do not automatically transfer between domains.
 
-## Architecture and safety notes
+## Not yet live
 
-- Keep this application in its own repository and deployment.
-- Do not add supplier credentials, API keys, service-role keys or other secrets to frontend code.
-- Do not connect to the existing MJ HUB production database until the account, wallet, supplier and fulfilment decisions are confirmed.
-- Travel-data orders must only use automatic provisioning after a successful supplier response.
-- Voice/SMS plans requiring manual sourcing must remain pending until an authorized admin supplies the activation details.
-- Reuse the existing MJ HUB manual fulfilment workflow where possible rather than creating a second, inconsistent process.
-- Confirm device compatibility, plan coverage, voice/SMS support, validity rules and final price from the live supplier before displaying a purchasable offer.
+- Live supplier catalogue and purchase checkout
+- Automatic supplier provisioning and QR delivery in Mobile
+- Admin dashboard and manual eSIM fulfilment interface
+- Wallet top-up inside Mobile (the current dashboard links to the existing MJ HUB deposit flow)
 
-## Next integration decisions
-
-1. Shared MJ HUB login or separate Mobile accounts?
-2. Shared wallet, separate wallet, or direct payment?
-3. Which eSIM supplier(s) are approved for launch?
-4. Launch worldwide or with a smaller destination set first?
-
-No real customer orders can be placed from this preview.
+The sample catalogue and prices are placeholders. No real eSIM purchase can be made from the preview. The existing MJ HUB production repository and backend have not been modified.
