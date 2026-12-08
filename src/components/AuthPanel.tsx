@@ -79,7 +79,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
           email: email.trim().toLowerCase(), password,
           options: {
             data: { full_name: fullName.trim(), username: cleanUsername, phone_number: phone.trim() },
-            emailRedirectTo: window.location.origin + '/#/login?verified=1',
+            emailRedirectTo: window.location.origin + '/?verified=1',
             captchaToken: captcha,
           },
         })
@@ -88,7 +88,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
         else setMessage('Account created. Check your email and verify your address before signing in.')
       } else if (mode === 'forgot') {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: window.location.origin + '/#/reset',
+          redirectTo: window.location.origin + '/?type=recovery',
           captchaToken: captcha,
         })
         if (resetError) throw resetError
@@ -111,7 +111,7 @@ export default function AuthPanel({ initialMode = 'login', onBack, onSignedIn }:
     setError(''); setBusy(true)
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin + '/#/dashboard', queryParams: { prompt: 'select_account' } },
+      options: { redirectTo: window.location.origin + '/?oauth=google', queryParams: { prompt: 'select_account' } },
     })
     if (oauthError) { setError(oauthError.message); setBusy(false) }
   }
