@@ -5,14 +5,13 @@ import CustomerDashboard from './components/CustomerDashboard'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type View = 'home'|'login'|'register'|'forgot'|'reset'|'dashboard'
-type Plan = { id:number;country:string;flag:string;region:string;data:string;validity:string;price:number;kind:string;network:string;delivery:string }
-const plans:Plan[]=[
-{id:1,country:'United States',flag:'🇺🇸',region:'North America',data:'5 GB',validity:'30 days',price:8500,kind:'Travel data',network:'4G / 5G',delivery:'Auto delivery'},
-{id:2,country:'United Kingdom',flag:'🇬🇧',region:'Europe',data:'10 GB',validity:'30 days',price:12500,kind:'Travel data',network:'4G / 5G',delivery:'Auto delivery'},
-{id:3,country:'Canada',flag:'🇨🇦',region:'North America',data:'3 GB',validity:'15 days',price:6500,kind:'Travel data',network:'4G / LTE',delivery:'Auto delivery'},
-{id:4,country:'United Arab Emirates',flag:'🇦🇪',region:'Middle East',data:'5 GB',validity:'7 days',price:9500,kind:'Travel data',network:'4G / 5G',delivery:'Auto delivery'},
-{id:5,country:'France',flag:'🇫🇷',region:'Europe',data:'10 GB',validity:'30 days',price:11500,kind:'Travel data',network:'4G / 5G',delivery:'Auto delivery'},
-{id:6,country:'Nigeria',flag:'🇳🇬',region:'Africa',data:'Plan dependent',validity:'Plan dependent',price:0,kind:'Voice + SMS',network:'Plan dependent',delivery:'Admin assisted'}
+type NetworkOffer = { id:number;country:string;flag:string;region:string;network:string;description:string;kind:string;badge:string }
+const offers:NetworkOffer[]=[
+{id:1,country:'United States',flag:'🇺🇸',region:'USA',network:'AT&T',description:'US mobile connectivity on the AT&T network.',kind:'MVNO',badge:'USA network'},
+{id:2,country:'United States',flag:'🇺🇸',region:'USA',network:'T-Mobile',description:'US mobile connectivity on the T-Mobile network.',kind:'MVNO',badge:'USA network'},
+{id:3,country:'United States',flag:'🇺🇸',region:'USA',network:'Lyca Mobile US',description:'Lyca Mobile service for the United States.',kind:'MVNO',badge:'USA network'},
+{id:4,country:'United States',flag:'🇺🇸',region:'USA',network:'Boost by T-Mobile',description:'Boost connectivity on the T-Mobile network.',kind:'MVNO',badge:'USA network'},
+{id:5,country:'United Kingdom',flag:'🇬🇧',region:'UK',network:'Lyca Mobile UK',description:'Lyca Mobile service for the United Kingdom.',kind:'MVNO',badge:'UK network'}
 ]
 const routeFromHash=():View=>{const route=window.location.hash.replace('#/','').split('?')[0];return (['login','register','forgot','reset','dashboard'].includes(route)?route:'home') as View}
 const formatPrice=(n:number)=>n?'₦'+n.toLocaleString('en-NG'):'Pricing pending'
@@ -22,10 +21,10 @@ export default function App(){
  const [sessionReady,setSessionReady]=useState(false)
  const [hasSession,setHasSession]=useState(false)
  const [passwordRecovery,setPasswordRecovery]=useState(false)
- const [category,setCategory]=useState('All plans')
+ const [category,setCategory]=useState('All networks')
  const [search,setSearch]=useState('')
- const [region,setRegion]=useState('All destinations')
- const [selected,setSelected]=useState<Plan|null>(null)
+ const [region,setRegion]=useState('All countries')
+ const [selected,setSelected]=useState<NetworkOffer|null>(null)
  const [mobileMenu,setMobileMenu]=useState(false)
  useEffect(()=>{
   const sync=()=>setView(routeFromHash())
@@ -37,8 +36,8 @@ export default function App(){
  },[])
  useEffect(()=>{if(sessionReady&&hasSession&&!passwordRecovery&&view!=='dashboard'){window.location.hash='/dashboard';setView('dashboard')}},[sessionReady,hasSession,passwordRecovery,view])
  const navigate=(next:View)=>{window.location.hash=next==='home'?'':'/'+next;setView(next);window.scrollTo({top:0,behavior:'smooth'})}
- const visible=useMemo(()=>plans.filter(p=>(category==='All plans'||p.kind===category)&&(region==='All destinations'||p.region===region)&&(p.country+' '+p.region+' '+p.kind).toLowerCase().includes(search.toLowerCase())),[category,region,search])
- const scrollPlans=()=>document.getElementById('plans')?.scrollIntoView({behavior:'smooth'})
+ const visible=useMemo(()=>offers.filter(p=>(category==='All networks'||(category==='USA'&&p.region==='USA')||(category==='UK'&&p.region==='UK'))&&(region==='All countries'||p.region===region)&&(p.country+' '+p.region+' '+p.network).toLowerCase().includes(search.toLowerCase())),[category,region,search])
+ const scrollPlans=()=>document.getElementById('networks')?.scrollIntoView({behavior:'smooth'})
  if(!sessionReady)return <div className="app-loading"><span className="loader"/> Opening MJ HUB Mobile…</div>
  if(view==='dashboard'&&hasSession)return <CustomerDashboard onBrowse={()=>navigate('home')} onBack={()=>navigate('home')}/>
  if(view==='login'||view==='register'||view==='forgot'||view==='reset')return <AuthPanel key={view} initialMode={view} onBack={()=>navigate('home')} onSignedIn={()=>navigate('dashboard')}/>
