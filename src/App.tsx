@@ -21,6 +21,7 @@ export default function App(){
  const [view,setView]=useState<View>(routeFromHash)
  const [sessionReady,setSessionReady]=useState(false)
  const [hasSession,setHasSession]=useState(false)
+ const [passwordRecovery,setPasswordRecovery]=useState(false)
  const [category,setCategory]=useState('All plans')
  const [search,setSearch]=useState('')
  const [region,setRegion]=useState('All destinations')
@@ -30,10 +31,10 @@ export default function App(){
   const sync=()=>setView(routeFromHash())
   window.addEventListener('hashchange',sync)
   supabase.auth.getSession().then(({data})=>{setHasSession(Boolean(data.session));setSessionReady(true)})
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{setHasSession(Boolean(session));setSessionReady(true)})
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{setHasSession(Boolean(session));setSessionReady(true);if(event==='PASSWORD_RECOVERY'){setPasswordRecovery(true);setView('reset')}else if(event==='SIGNED_IN'){setPasswordRecovery(false)}})
   return()=>{window.removeEventListener('hashchange',sync);subscription.unsubscribe()}
  },[])
- useEffect(()=>{if(sessionReady&&hasSession&&view!=='dashboard'){window.location.hash='/dashboard';setView('dashboard')}},[sessionReady,hasSession,view])
+ useEffect(()=>{if(sessionReady&&hasSession&&!passwordRecovery&&view!=='dashboard'){window.location.hash='/dashboard';setView('dashboard')}},[sessionReady,hasSession,passwordRecovery,view])
  const navigate=(next:View)=>{window.location.hash=next==='home'?'':'/'+next;setView(next);window.scrollTo({top:0,behavior:'smooth'})}
  const visible=useMemo(()=>plans.filter(p=>(category==='All plans'||p.kind===category)&&(region==='All destinations'||p.region===region)&&(p.country+' '+p.region+' '+p.kind).toLowerCase().includes(search.toLowerCase())),[category,region,search])
  const scrollPlans=()=>document.getElementById('plans')?.scrollIntoView({behavior:'smooth'})
