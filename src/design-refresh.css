@@ -40,3 +40,31 @@ body{background:#f5f6f4;color:#17202b}.app-shell{background:#f5f6f4;color:#17202
 .modal-backdrop{background:#17202b80;backdrop-filter:blur(5px)}.plan-modal{background:#fff;color:#17202b;border:1px solid #e2e7e3;border-radius:12px;box-shadow:0 25px 80px #17202b26}.modal-close{background:#f0f2f0;color:#4f5c68}.plan-modal h2{font-family:Inter,sans-serif;color:#17202b;letter-spacing:-.04em}.modal-description{color:#687482}.modal-specs{border-color:#e7ebe8}.modal-specs small,.modal-price span{color:#7c8793}.modal-specs strong,.modal-price strong{color:#263342}.modal-action{background:#2858e8;color:#fff;cursor:pointer}.modal-action:hover{background:#1744cf}.modal-disclaimer{color:#89939d}
 @media(max-width:850px){.site-header{padding:0 22px}.hero{padding:70px 25px 58px;gap:28px}.hero h1{font-size:58px}.hero-art{transform:none}.travel-pass{padding:24px 22px}.pass-divider{margin-left:-22px;margin-right:-22px}.benefit-row{margin-left:22px;margin-right:22px}.catalog-section,.fulfilment-section,.how-section{padding:75px 25px}.support-banner{margin-left:25px;margin-right:25px}}
 @media(max-width:620px){.site-header{height:68px;padding:0 18px}.nav-links{top:99px;background:#fff;border-color:#e5e9e6}.nav-links a{color:#344252}.header-cta{font-size:9px;padding:10px}.hero{padding:55px 21px 28px;gap:0}.hero h1{font-size:51px;letter-spacing:-.07em}.hero-description{font-size:12px}.hero-art{height:285px;margin:23px 0 -9px;transform:none}.travel-pass{width:100%;min-height:275px;padding:19px 18px;border-radius:10px}.pass-route{margin:27px 0 23px;gap:17px}.pass-route strong{font-size:35px}.pass-divider{margin-left:-18px;margin-right:-18px;margin-top:17px}.pass-details{gap:17px}.pass-details strong{font-size:8px}.pass-bottom{margin-top:18px}.art-note{bottom:-9px;right:0;padding:9px 11px}.art-note-icon{width:26px;height:26px}.benefit-row{margin:20px 17px 0;padding:17px 12px;gap:13px}.benefit-row>div{justify-content:flex-start;padding-left:10px}.benefit-row>div+div{border-left:0;border-top:1px solid #edf0ed;padding-top:13px}.catalog-section,.fulfilment-section,.how-section{padding:68px 19px}.section-heading h2,.fulfilment-intro h2,.how-section h2{font-size:28px}.plan-grid{grid-template-columns:1fr}.fulfilment-section{grid-template-columns:1fr;gap:27px}.fulfilment-cards{grid-template-columns:1fr}.support-banner{margin:0 18px 58px;padding:21px;gap:13px}.support-orb{width:42px;height:42px}.support-banner h2{font-size:19px}.support-button{margin-left:55px}.site-footer{padding:22px 19px}.plan-modal{padding:23px}}
+
+/* MVNO-first product hierarchy */
+.network-showcase{width:min(100%,470px);background:#17202b;color:#f5f7fa;border-radius:13px;padding:27px 29px 22px;box-shadow:0 28px 65px #17202b1a}
+.network-showcase-head{display:flex;justify-content:space-between;color:#aeb9c6;font-size:8px;font-weight:750;letter-spacing:.15em}
+.network-showcase-title{font-size:25px;font-weight:700;letter-spacing:-.055em;margin:29px 0 25px}
+.network-country{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #ffffff1a}
+.network-country>span:first-child{font-size:25px}.network-country>div{display:grid;gap:4px;flex:1}
+.network-country b{font-size:12px;color:#f4f6f8}.network-country small{font-size:9px;color:#aab6c3}
+.network-country-arrow{color:#a9bfff;font-size:17px}
+.network-logos{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 13px 38px}
+.network-logos span,.network-uk{border:1px solid #ffffff25;border-radius:5px;padding:7px 9px;color:#e5ebf2;font-size:9px;font-weight:650}
+.network-uk{display:inline-block;margin:0 0 16px 38px;color:#cbd8ff;border-color:#7386b8}
+.network-showcase-foot{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:13px;color:#9eabb8;font-size:7px;font-weight:700;letter-spacing:.13em}
+.network-card{min-height:218px;display:flex;flex-direction:column}
+.network-description{font-size:10px;line-height:1.7;color:#71808e;margin:13px 0 20px}
+.network-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border-top:1px solid #edf0ed;padding-top:12px}
+.network-card-bottom>span{font-size:9px;color:#84909b}
+.network-card-bottom button{width:34px;height:34px;display:grid;place-items:center;background:#eef2ff;border:0;border-radius:7px;color:#2858e8}
+.coming-soon{display:flex;align-items:center;gap:8px;margin-top:22px;color:#6f7d8b;font-size:11px}
+.coming-soon-dot{width:7px;height:7px;border-radius:50%;background:#6da88d}
+.travel-esim-section{max-width:1144px;margin:0 auto 70px;padding:30px 34px;background:#edf2ff;border:1px solid #dfe7fa;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.travel-esim-copy{max-width:560px}.travel-esim-copy h2{font-size:28px;letter-spacing:-.05em;color:#17202b;margin:9px 0}
+.travel-esim-copy p{font-size:11px;line-height:1.8;color:#647286;margin:0 0 16px}
+.travel-esim-tag{display:inline-flex;align-items:center;gap:7px;color:#2858e8;font-size:10px;font-weight:700}
+.travel-esim-side{display:flex;align-items:center;gap:13px;max-width:300px;padding:17px;background:#fff;border:1px solid #dfe7fa;border-radius:8px}
+.travel-esim-icon{width:42px;height:42px;display:grid;place-items:center;background:#edf2ff;color:#2858e8;border-radius:8px;flex:none}
+.travel-esim-side b,.travel-esim-side small{display:block}.travel-esim-side b{font-size:10px;color:#253140}.travel-esim-side small{font-size:9px;color:#7a8794;line-height:1.6;margin-top:5px}
+@media(max-width:620px){.network-showcase{width:100%;padding:20px 18px;border-radius:10px}.network-showcase-title{font-size:22px;margin:21px 0 17px}.network-logos{padding-left:36px}.travel-esim-section{margin:0 18px 55px;padding:22px;display:block}.travel-esim-side{margin-top:18px;max-width:none}.network-card{min-height:unset}}
