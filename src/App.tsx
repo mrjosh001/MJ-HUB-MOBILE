@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, Check, ChevronDown, Globe2, Menu, Plane, Search, ShieldCheck, Signal, Smartphone, X, Zap } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Globe2, Menu, Search, ShieldCheck, Signal, Smartphone, X, Zap } from 'lucide-react'
 
 type Plan = {
   id: number
