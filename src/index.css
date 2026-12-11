@@ -85,23 +85,3 @@
 .dash-footer{height:53px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1200px)/2));color:#71839a;font-size:9px}
 @media(max-width:760px){.dash-layout{grid-template-columns:1fr}.dash-sidebar{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.dash-user{display:none}.dash-sidebar nav{display:flex;overflow-x:auto;margin:0;gap:5px}.dash-nav{white-space:nowrap;padding:10px;font-size:10px}.dash-sidebar-foot{display:none}.dash-main{padding:27px 17px}.dash-welcome{align-items:flex-start;flex-direction:column}.dash-welcome h1{font-size:27px}.wallet-card{padding:17px}.wallet-card>strong{font-size:23px}.dash-header{padding:0 16px}.signed-in-pill{display:none}.dash-footer{padding:0 16px}.auth-card{padding:25px 20px}.auth-top{margin-bottom:22px}.profile-detail-card{grid-template-columns:1fr}}
 @media(max-width:420px){.wallet-grid{grid-template-columns:1fr}.dash-row{padding:13px 11px;gap:9px}.dash-row .status{font-size:8px;padding:5px 7px}.dash-welcome h1{font-size:24px}}
-
-
-/* Real T-Mobile one-month plan card */
-.tmo-plan-card{margin:22px 0 20px;padding:19px;border:1px solid rgba(110,173,226,.34);border-radius:14px;background:linear-gradient(145deg,rgba(25,62,94,.72),rgba(14,27,43,.96));color:#edf5ff}
-.tmo-plan-top,.tmo-plan-price-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.tmo-plan-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#8fc8f4}
-.tmo-plan-top h3{font:800 17px Manrope,sans-serif;letter-spacing:-.35px;margin:7px 0 0}
-.tmo-plan-pill{padding:6px 9px;border:1px solid rgba(132,195,242,.32);border-radius:7px;color:#a9d7ff;font-size:10px;font-weight:800}
-.tmo-plan-price-row{align-items:flex-end;margin:19px 0 16px;padding-bottom:15px;border-bottom:1px solid rgba(167,198,226,.15)}
-.tmo-plan-price-row>div{display:grid;gap:4px}
-.tmo-plan-price-row strong{font:800 28px Manrope,sans-serif;letter-spacing:-1px;color:#fff}
-.tmo-plan-price-row small,.tmo-plan-reference small{font-size:9px;color:#91a9c0}
-.tmo-plan-reference{text-align:right}
-.tmo-plan-reference b{font-size:12px;color:#c7e3fa}
-.tmo-plan-data{display:flex;align-items:baseline;gap:10px}
-.tmo-plan-data strong{font:800 24px Manrope,sans-serif;color:#fff}
-.tmo-plan-data span{font-size:11px;color:#b1c6da}
-.tmo-plan-features{display:grid;gap:8px;padding-left:18px;margin:13px 0 16px;color:#d5e3f1;font-size:11px}
-.tmo-plan-disclosure{margin:0;padding-top:13px;border-top:1px solid rgba(167,198,226,.15);font-size:9px;line-height:1.65;color:#91a6ba}
-@media(max-width:480px){.tmo-plan-card{padding:15px}.tmo-plan-price-row strong{font-size:25px}.tmo-plan-reference b{font-size:10px}.tmo-plan-data{align-items:flex-start;flex-direction:column;gap:2px}}
